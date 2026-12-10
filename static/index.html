@@ -41,6 +41,7 @@
     <nav class="tabs" role="tablist">
       <button class="tab-btn active" data-tab="overview">UAE Overview</button>
       <button class="tab-btn" data-tab="leak">Leak Detection</button>
+      <button class="tab-btn" data-tab="upload">Your Data</button>
       <button class="tab-btn" data-tab="treatment">Treatment</button>
       <button class="tab-btn" data-tab="router">Water Routing</button>
       <button class="tab-btn" data-tab="ops">Field Ops</button>
@@ -208,6 +209,72 @@
             <span class="pill" id="overview-alert-count">0</span>
           </div>
           <div class="alert-list scroll" id="overview-alert-list"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= TAB: YOUR DATA ================= -->
+    <section id="tab-upload" class="tab-panel">
+      <div class="section-head">
+        <div>
+          <h1>Test on your own meter data</h1>
+          <p class="muted">Upload a CSV of water meter readings. AquaMind learns this building's normal pattern from its first week, then looks for leaks. Your file stays in your browser and is never uploaded.</p>
+        </div>
+      </div>
+      <div class="grid-1-2">
+        <div class="card">
+          <h2 class="card-title">1. Add your file</h2>
+          <label class="drop" id="up-drop">
+            <input type="file" id="up-input" accept=".csv,.txt,text/csv" />
+            <span class="drop-big">Drop a CSV here or click to choose</span>
+            <span class="drop-small">Needs a time column and a flow or meter column. At least 3 days, ideally 2 weeks or more.</span>
+          </label>
+          <div class="btn-row">
+            <button class="btn-ghost" id="up-sample">Try sample data</button>
+            <button class="btn-ghost" id="up-download">Download sample CSV</button>
+          </div>
+          <p class="note" id="up-file">No file yet.</p>
+          <div id="up-map" style="display:none">
+            <h2 class="card-title" style="margin-top:14px">2. Check the columns</h2>
+            <div class="control-group"><div class="control-label"><span>Time column</span></div><select id="up-time"></select></div>
+            <div class="control-group"><div class="control-label"><span>Flow / meter column</span></div><select id="up-flow"></select></div>
+            <div class="control-group"><div class="control-label"><span>What the flow numbers mean</span></div>
+              <select id="up-unit">
+                <option value="lpm">Flow rate in litres per minute</option>
+                <option value="l_reading">Litres used since the previous reading</option>
+                <option value="m3_reading">Cubic metres used since the previous reading</option>
+                <option value="cum_l">Running meter total in litres</option>
+                <option value="cum_m3">Running meter total in cubic metres</option>
+              </select></div>
+            <div class="control-group"><div class="control-label"><span>Pressure column (optional)</span></div><select id="up-press"></select></div>
+            <button class="btn-primary" id="up-run">Find leaks</button>
+          </div>
+          <div class="advisories" id="up-checks"></div>
+        </div>
+        <div>
+          <div class="card" id="up-results" style="display:none">
+            <div class="card-header">
+              <div>
+                <h2 class="card-title">3. Results</h2>
+                <p class="card-subtitle">Alarms come from the hybrid detector: sudden-change check plus CUSUM for small, slow leaks</p>
+              </div>
+              <span class="pill" id="up-pill">—</span>
+            </div>
+            <div class="stat-tiles" id="up-tiles"></div>
+            <div class="chart-box tall" id="chart-upload" style="margin-top:14px"></div>
+            <div class="legend" id="legend-upload"></div>
+            <p class="note" id="up-zoom"></p>
+            <div class="table-wrap" id="up-events" style="margin-top:10px"></div>
+          </div>
+          <div class="card">
+            <h2 class="card-title">What a file should look like</h2>
+            <p class="card-subtitle">Most smart-meter and BMS exports work. Columns can have any names; you confirm them in step 2.</p>
+            <div class="table-wrap"><table>
+              <thead><tr><th>Date Time</th><th>Flow (L/min)</th><th>Pressure (bar)</th></tr></thead>
+              <tbody><tr><td>10/09/2026 00:00</td><td>0.767</td><td>3.621</td></tr><tr><td>10/09/2026 00:15</td><td>0.822</td><td>3.613</td></tr><tr><td>…</td><td>…</td><td>…</td></tr></tbody>
+            </table></div>
+            <p class="note">Dates can be 2026-09-10 14:30 or 10/09/2026 14:30 (day first). Running meter totals are converted to flow automatically.</p>
+          </div>
         </div>
       </div>
     </section>
@@ -652,5 +719,6 @@
   <div class="chart-tip" id="chart-tip"></div>
   <div class="toast" id="toast"></div>
   <script src="/static/app.js"></script>
+  <script src="/static/upload.js"></script>
 </body>
 </html>

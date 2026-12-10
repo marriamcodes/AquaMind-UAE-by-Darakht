@@ -305,3 +305,23 @@ td b.nowrap, .nowrap { white-space: nowrap; }
 .replay-clock { font-size: 12.5px; color: var(--ink-2); min-height: 18px; font-variant-numeric: tabular-nums; }
 .replay-clock b { color: var(--crit-ink); }
 td.best { font-weight: 700; }
+
+/* upload */
+.drop { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; text-align: center; border: 2px dashed var(--border-strong); border-radius: 10px; padding: 26px 16px; background: var(--surface-2); cursor: pointer; margin-top: 10px; }
+.drop:hover, .drop.over { border-color: var(--accent); background: var(--accent-soft); }
+.drop input { display: none; }
+.drop-big { font-weight: 650; color: var(--ink); }
+.drop-small { font-size: 12px; color: var(--ink-3); }
+
+/* mobile overflow guards */
+.grid-2 > *, .grid-1-2 > *, .grid-map > *, .kpi-grid > *, .stat-tiles > * { min-width: 0; }
+select { max-width: 100%; }
+.map-legend { flex-wrap: wrap; }
+.flow { max-width: 100%; }
+.playbar { flex-wrap: wrap; }
+.playbar input[type="range"] { min-width: 120px; }
+@media (max-width: 640px) {
+  .flow { flex-direction: column; }
+  .flow-step { flex: 1 1 auto; }
+  .flow-arrow { transform: rotate(90deg); height: 18px; }
+}

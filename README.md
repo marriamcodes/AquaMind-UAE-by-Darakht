@@ -6,8 +6,7 @@ plan for rolling it out across all seven emirates. **All data is simulated.**
 
 ## Live demo
 
-Open the dashboard in your browser (no install): **https://marriamcodes.github.io/AquaMind-UAE-by-Darakht/** (enable GitHub Pages from the `docs` folder).
-Or download `docs/index.html` and double-click it.
+Open the dashboard in your browser (no install): **https://marriamcodes.github.io/AquaMind-UAE-by-Darakht/**
 
 ## Quick start
 
@@ -24,6 +23,7 @@ Open http://127.0.0.1:8000. If you move machines, rebuild the venv:
 | Tab | What it shows |
 |---|---|
 | **UAE Overview** | Map of the 7 emirates: hover for KPIs, click to drill in, with action buttons (work orders, crew plan, treatment, growth). Region filter in the header drives the whole app. |
+| **Your Data** | Upload a CSV of real meter readings. AquaMind learns the building's normal pattern from its first week and flags leaks (burst, trickle, slow drift) in plain English. Runs in the browser; the file is never uploaded. A sample CSV is in `static/sample_meter_data.csv`. |
 | **Leak Detection** | Live leak injection, 3-model comparison, explainable alerts, honest benchmark. |
 | **Treatment** | Process flow, then Stage 1 algae optimiser and Stage 2 decalcification (softening) optimiser. |
 | **Water Routing** | Linear-programme allocation of treated water with NTU quality gates. |

@@ -145,10 +145,13 @@ def build() -> Path:
     css = (static / "styles.css").read_text(encoding="utf-8")
     app = (static / "app.js").read_text(encoding="utf-8")
     shim = (static / "standalone_shim.js").read_text(encoding="utf-8")
+    upload = (static / "upload.js").read_text(encoding="utf-8")
+    sample = json.dumps((static / "sample_meter_data.csv").read_text(encoding="utf-8")).replace("</", "<\\/")
     html = html.replace("</title>", "</title>\n  <meta name=\"claude:search\" content=\"An interactive water-management dashboard for buildings across the UAE, with a hover map of the seven emirates, leak detection, algae and decalcification treatment, smart water routing, field-operations dispatch and a go-to-market plan. Light-themed control-room style with KPI tiles, charts and tables. All data is simulated.\" />", 1)
     html = re.sub(r'\s*<link rel="preconnect"[^>]*>', "", html)
     html = re.sub(r'\s*<link href="https://fonts.googleapis.com[^>]*>', "", html)
     html = html.replace('<link rel="stylesheet" href="/static/styles.css" />', f"<style>\n{css}\n</style>")
+    html = html.replace('<script src="/static/upload.js"></script>', f"<script>window.AQUAMIND_SAMPLE_CSV={sample};</script>\n<script>\n{upload}\n</script>")
     html = html.replace('<script src="/static/app.js"></script>',
                         f"<script>window.AQUAMIND_STATIC={blob};</script>\n<script>\n{shim}\n</script>\n<script>\n{app}\n</script>")
     out = ROOT / "standalone" / "AquaMind-UAE.html"
