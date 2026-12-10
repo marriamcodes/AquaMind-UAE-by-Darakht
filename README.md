@@ -6,7 +6,7 @@ plan for rolling it out across all seven emirates. **All data is simulated.**
 
 ## Live demo
 
-Open the dashboard in your browser (no install): **https://YOUR-USERNAME.github.io/aquamind-uae/** (enable GitHub Pages from the `docs` folder).
+Open the dashboard in your browser (no install): **https://marriamcodes.github.io/AquaMind-UAE-by-Darakht/** (enable GitHub Pages from the `docs` folder).
 Or download `docs/index.html` and double-click it.
 
 ## Quick start
